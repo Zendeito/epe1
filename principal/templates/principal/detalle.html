@@ -1,0 +1,29 @@
+{% extends 'principal/bases.html' %}
+
+{% block content %}
+
+<div class="page-header">
+    
+    <h2>{{ org.nombre }}</h2>
+</div>
+
+<div class="detail-card">
+    <div class="detail-row">
+        <span class="detail-label">Tipo</span>
+        <span class="detail-value">{{ org.get_tipo_display }}</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Dirección</span>
+        <span class="detail-value">{{ org.direccion }}</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Encargado</span>
+        <span class="detail-value">{{ org.nombre_Encargado }}</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Descripción</span>
+        <span class="detail-value">{{ org.descripcion }}</span>
+    </div>
+</div>
+
+{% endblock %}

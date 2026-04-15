@@ -1,0 +1,35 @@
+{% extends 'principal/bases.html' %}
+
+{% block content %}
+
+<div class="page-header">
+    <h2>Organizaciones Registradas</h2>
+    <p>Haz clic en el nombre para ver el detalle de cada organización.</p>
+</div>
+
+<div class="table-container">
+    <table class="org-table">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Tipo</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for org in organizaciones %}
+            <tr>
+                <td>
+                    <a href="{% url 'principal:detalle' org.id %}">{{ org.nombre }}</a>
+                </td>
+                <td>{{ org.get_tipo_display }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <tdclass="empty-msg">No hay organizaciones registradas.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
